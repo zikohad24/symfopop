@@ -1,0 +1,73 @@
+{# templates/product/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title|default('Llistat de productes') }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    {# Flash messages #}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>{{ title|default('Productes') }}</h1>
+        {% if show_new_button is defined and show_new_button and app.user %}
+            <a href="{{ path('app_product_new') }}" class="btn btn-primary">Nou producte</a>
+        {% endif %}
+    </div>
+
+    {% if products is empty %}
+        <p class="text-muted">No hi ha productes per mostrar.</p>
+    {% else %}
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100">
+                        {% if product.image %}
+                            <img src="{{ product.image }}" class="card-img-top" alt="{{ product.title }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.title }}</h5>
+                            <p class="card-text">{{ product.description|slice(0, 80) ~ '...' }}</p>
+                            <p class="card-text"><strong>{{ product.price|number_format(2, '.', ',') }} €</strong></p>
+                            <p class="card-text text-muted small">
+                                Autor: {{ product.owner.name }}<br>
+                                Publicat: {{ product.createdAt ? product.createdAt|date('d/m/Y H:i') : '' }}
+                            </p>
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-outline-primary btn-sm">Veure</a>
+
+                            {% if show_actions is defined and show_actions and app.user == product.owner %}
+                                <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-warning btn-sm">Editar</a>
+                                <form action="{{ path('app_product_delete', {'id': product.id}) }}" method="post" class="d-inline" onsubmit="return confirm('Segur que vols esborrar aquest producte?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+                                    <button class="btn btn-danger btn-sm">Esborrar</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {# Paginació #}
+        {% if totalPages is defined and totalPages > 1 %}
+            <nav aria-label="Paginació">
+                <ul class="pagination justify-content-center mt-4">
+                    {% for i in 1..totalPages %}
+                        <li class="page-item {% if i == currentPage %}active{% endif %}">
+                            <a class="page-link" href="{{ path(app.request.attributes.get('_route'), app.request.query.all|merge({'page': i})) }}">{{ i }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

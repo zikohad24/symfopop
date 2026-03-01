@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% block title %}Editar perfil{% endblock %}
+{% block body %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <img src="{{ app.user.avatar ?? 'https://ui-avatars.com/api/?name=' ~ app.user.name ~ '&background=random&size=80' }}"
+                     class="rounded-circle mb-2" width="80" height="80">
+                <h4>{{ app.user.name }}</h4>
+                <small class="text-white-50">{{ app.user.email }}</small>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">👤 Nom</label>
+                        <input type="text" name="name" class="form-control" value="{{ app.user.name }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">🖼️ URL Avatar</label>
+                        <input type="text" name="avatar" class="form-control" value="{{ app.user.avatar }}" placeholder="https://...">
+                        <small class="text-muted">Deixa buit per usar l'avatar automàtic</small>
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-dark btn-lg">💾 Guardar canvis</button>
+                    </div>
+                </form>
+                <hr>
+                <div class="text-center">
+                    <a href="{{ path('app_profile_password') }}" class="btn btn-outline-danger">🔒 Canviar contrasenya</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

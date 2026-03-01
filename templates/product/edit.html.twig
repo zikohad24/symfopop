@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}Editar producte{% endblock %}
+{% block body %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark text-center py-3">
+                <h3>Editar producte</h3>
+                <p class="mb-0">{{ product.title }}</p>
+            </div>
+            <div class="card-body p-4">
+                {{ form_start(form) }}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Titol</label>
+                    {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.title) }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Descripcio</label>
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+                    {{ form_errors(form.description) }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Preu</label>
+                    {{ form_widget(form.price, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.price) }}
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Imatge URL</label>
+                    {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.image) }}
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-warning btn-lg flex-grow-1">Guardar canvis</button>
+                    <a href="{{ path('app_product_show', {id: product.id}) }}" class="btn btn-secondary btn-lg">Cancellar</a>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
